@@ -66,9 +66,14 @@ Applying the upgrades:
 - cover this Go module plus the `github-actions` ecosystem;
 - **not** ignore `semver-major` updates (majors it raises are *signals* — drive
   them with `gomajor`);
-- apply a **7-day cooldown** (`cooldown: default-days: 7`); security updates are
-  exempt by Dependabot's design;
-- group minor + patch updates to keep PR volume sane.
+- group minor + patch updates to keep PR volume sane;
+- carry any dated-exception `ignore` entries required by the
+  [table below](#holding-a-dependency-below-latest).
+
+Dependabot's config (the org's Lane B template) carries no release-age cooldown
+knob; the 7-day cooldown in [§2](#2-defend-against-supply-chain-attacks--7-day-cooldown)
+is enforced at review time on whatever is applied, and security fixes always
+override it.
 
 ## Holding a dependency below latest
 
