@@ -66,9 +66,14 @@ Applying the upgrades:
 - cover this Go module plus the `github-actions` ecosystem;
 - **not** ignore `semver-major` updates (majors it raises are *signals* — drive
   them with `gomajor`);
-- apply a **7-day cooldown** (`cooldown: default-days: 7`); security updates are
-  exempt by Dependabot's design;
-- group minor + patch updates to keep PR volume sane.
+- group minor + patch updates to keep PR volume sane;
+- carry any dated-exception `ignore` entries required by the
+  [table below](#holding-a-dependency-below-latest).
+
+Dependabot's config (the org's Lane B template) carries no release-age cooldown
+knob; the 7-day cooldown in [§2](#2-defend-against-supply-chain-attacks--7-day-cooldown)
+is enforced at review time on whatever is applied, and security fixes always
+override it.
 
 ## Holding a dependency below latest
 
@@ -80,6 +85,6 @@ bug id and a review date.
 
 | Dependency | Held at | Reason (advisory / bug) | Review by |
 | --- | --- | --- | --- |
-| _none_ | | | |
+| `github.com/brokenbots/criteria-adapter-proto` | `v0.7.1-0.20261019051615-3a3aa0c1cb85` (master pseudo) | Build break, not advisory/bug: the `v0.8.0` tag (2026-10-17) predates the `Example`/Info API added to master (2026-10-19) that `criteria-go-adapter-sdk v0.7.0` compiles against; MVS prefers the semver-"newer" `v0.8.0` tag, which does not build with the pinned SDK. Held at the SDK-required snapshot; ignored exactly in [.github/dependabot.yml](../.github/dependabot.yml). | On each proto release; resumes at the next tag carrying the API (`v0.9.0`+) |
 
 On the review date the exception must be cleared or re-justified.
