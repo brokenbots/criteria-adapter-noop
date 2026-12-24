@@ -30,3 +30,13 @@ updates:
         update-types:
           - "version-update:semver-minor"
           - "version-update:semver-patch"
+    # Dated exception (docs/dependency-policy.md "Holding a dependency below
+    # latest"): proto tag v0.8.0 (2026-10-17) predates the Example/Info API
+    # (master 2026-10-19) that criteria-go-adapter-sdk v0.7.0 compiles against,
+    # so MVS "upgrading" the pinned pseudo-version to v0.8.0 breaks the build.
+    # Exact-match ignore: once proto tags the API (v0.9.0+), Dependabot resumes.
+    # Review at each proto release.
+    ignore:
+      - dependency-name: "github.com/brokenbots/criteria-adapter-proto"
+        versions:
+          - "= 0.8.0"
